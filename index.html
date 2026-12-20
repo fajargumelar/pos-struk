@@ -108,6 +108,8 @@
           ${(d.items || []).map(i => `<div class="it"><div class="n">${esc(i.nama)}</div>
             <div class="r"><span>${n(i.qty)} × ${n(i.harga)}</span><span>${n(i.subtotal)}</span></div></div>`).join('')}
           <hr>
+          ${Number(d.diskon) > 0 ? `<div class="r"><span>Subtotal</span><span>${n(d.subtotal)}</span></div>
+          <div class="r"><span>Diskon${d.diskon_ket ? ' (' + esc(d.diskon_ket) + ')' : ''}</span><span>-${n(d.diskon)}</span></div>` : ''}
           <div class="r tot"><span>TOTAL</span><span>Rp ${n(d.total)}</span></div>
           <div class="r"><span>Metode</span><span>${esc(METODE[d.metode] || d.metode)}</span></div>
           <div class="r"><span>Bayar</span><span>${n(d.bayar)}</span></div>
